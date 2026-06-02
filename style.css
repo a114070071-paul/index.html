@@ -1,0 +1,260 @@
+/* 基礎設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+    line-height: 1.8;
+    padding-top: 80px; /* 防止導覽列擋到內容 */
+}
+
+/* 導覽列 */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: #111827;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+/* 頁面通用區塊間距 */
+section {
+    padding: 80px 8%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: #38bdf8;
+    border-radius: 2px;
+}
+
+/* Hero 首頁 */
+.hero {
+    height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('IMG_20250429_114328_1.jpg') no-repeat center center/cover;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-content h2::after {
+    display: none;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 30px;
+    background: #38bdf8;
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0ea5e9;
+    transform: translateY(-3px);
+}
+
+/* 關於我 */
+.about-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.skill-tags span {
+    background: #1e293b;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid #334155;
+}
+
+/* 技能專長 */
+.skill-box {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.skill {
+    margin-bottom: 20px;
+}
+
+.bar {
+    background: #1e293b;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.bar div {
+    height: 100%;
+    background: #38bdf8;
+}
+
+.html { width: 85%; }
+.css { width: 80%; }
+.js { width: 65%; }
+.ai { width: 90%; }
+
+/* 作品集與經歷 Grid 統一網格（強迫對齊） */
+.project-grid, .experience-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* 卡片設計優化 */
+.card {
+    background: #1e293b;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid #334155;
+    display: flex;
+    flex-direction: column; /* 讓內容垂直填滿 */
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* 💡 圖片強迫對齊魔法： aspect-ratio 與 object-fit */
+.card img {
+    width: 100%;
+    aspect-ratio: 16 / 10; 
+    object-fit: cover; 
+    display: block;
+    background: #0f172a;
+}
+
+.card h3 {
+    padding: 20px 20px 10px;
+    font-size: 1.2rem;
+}
+
+.card p {
+    padding: 0 20px 20px;
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    flex-grow: 1; /* 讓文字自動撐開，按鈕或底部對齊 */
+}
+
+/* 聯絡我 */
+.contact {
+    text-align: center;
+}
+
+#contactBtn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#contactBtn:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #38bdf8;
+}
+
+/* 頁尾 */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    background: #111827;
+    margin-top: 60px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+}
